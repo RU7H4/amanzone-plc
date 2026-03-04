@@ -1,0 +1,40 @@
+async function syncWithBrain() {
+    try {
+        // We add a timestamp to the URL to prevent "Cache" issues
+        const timestamp = new Date().getTime();
+        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getUpdates?offset=-10&_=${timestamp}`);
+        
+        if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
+
+        const data = await res.json();
+        console.log("Brain Data Received:", data); // Check your console for this!
+
+        const updates = data.result
+            .filter(u => (u.channel_post || u.message)) // Check both channel and direct
+            .map(u => {
+                const msg = u.channel_post || u.message;
+                if (msg.text && msg.text.includes("BRAIN_UPDATE")) {
+                    try {
+                        const jsonStr = msg.text.split('```json')[1].split('```')[0];
+                        return JSON.parse(jsonStr).payload;
+                    } catch(e) { return null; }
+                }
+                return null;
+            })
+            .filter(p => p !== null);
+
+        if (updates.length === 0) {
+            document.getElementById('productGrid').innerHTML = `<p class="col-span-full text-center text-slate-500 italic">No products found in the Brain. Add some via the Admin Panel!</p>`;
+        } else {
+            const uniqueProducts = Array.from(new Map(updates.map(item => [item.name, item])).values());
+            renderProducts(uniqueProducts);
+        }
+        
+        document.getElementById('syncStatus').innerHTML = `<span class="h-2 w-2 bg-green-500 rounded-full"></span> Brain Synced`;
+    } catch (e) {
+        console.error("Detailed Error:", e);
+        document.getElementById('syncStatus').innerText = "Network Error - Retrying...";
+        // Retry after 5 seconds
+        setTimeout(syncWithBrain, 5000);
+    }
+}

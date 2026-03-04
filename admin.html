@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AmanZone HQ | Internal Console</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #0b1120; color: white; }
+        .heading-font { font-family: 'Archivo Black', sans-serif; }
+        input { background: #1e293b !important; border: 1px solid #334155 !important; color: white !important; border-radius: 12px !important; }
+    </style>
+</head>
+<body class="p-6 md:p-20">
+
+    <div id="lock" class="fixed inset-0 z-[500] bg-slate-950 flex items-center justify-center p-6">
+        <div class="max-w-md w-full text-center">
+            <h2 class="heading-font text-xl mb-6 uppercase text-orange-600 tracking-widest">HQ Security Gate</h2>
+            <input type="password" id="pass" placeholder="Access Code" class="w-full p-4 rounded-xl text-center mb-4 outline-none border-orange-600 focus:border-orange-500">
+            <button onclick="unlock()" class="w-full bg-orange-600 py-4 rounded-xl font-black uppercase tracking-widest hover:bg-orange-500 transition">Unlock System</button>
+        </div>
+    </div>
+
+    <div id="console" class="hidden max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div class="bg-slate-900 border-t-8 border-orange-600 p-8 rounded-3xl shadow-2xl">
+            <h2 class="heading-font text-lg mb-6 uppercase">Sync <span class="text-orange-600">Product</span></h2>
+            <div class="space-y-4">
+                <input type="text" id="pName" placeholder="Product Name" class="w-full p-4 outline-none">
+                <input type="text" id="pSizes" placeholder="Sizes (e.g. 12mm, 14mm)" class="w-full p-4 outline-none">
+                <input type="text" id="pPrice" placeholder="Price (e.g. 2500 ETB)" class="w-full p-4 outline-none">
+                <input type="text" id="pImg" placeholder="Image URL" class="w-full p-4 outline-none">
+                <button onclick="send('UPDATE')" class="w-full bg-orange-600 py-4 rounded-xl font-black uppercase">Update Website</button>
+            </div>
+        </div>
+
+        <div class="bg-slate-900 border-t-8 border-red-600 p-8 rounded-3xl shadow-2xl">
+            <h2 class="heading-font text-lg mb-6 uppercase text-red-600">Remove <span class="text-white">Product</span></h2>
+            <div class="space-y-4">
+                <input type="text" id="delName" placeholder="Exact Name to Remove" class="w-full p-4 outline-none">
+                <button onclick="send('DELETE')" class="w-full bg-red-900 border border-red-600 py-4 rounded-xl font-black uppercase">Deactivate Item</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const TOKEN = '8204005488:AAH_VBFr0lNqQg4dwW3nFtG7qvTnVbZyiTo';
+        const CHAT_ID = '-1003612105109';
+
+        function unlock() {
+            if(document.getElementById('pass').value === 'AMAN2026') {
+                document.getElementById('lock').classList.add('hidden');
+                document.getElementById('console').classList.remove('hidden');
+            } else { alert("WRONG CODE"); }
+        }
+
+        async function send(mode) {
+            const isDel = mode === 'DELETE';
+            const payload = {
+                action: mode,
+                name: isDel ? document.getElementById('delName').value : document.getElementById('pName').value,
+                sizes: isDel ? [] : document.getElementById('pSizes').value.split(',').map(s => s.trim()),
+                price: isDel ? "" : document.getElementById('pPrice').value,
+                img: isDel ? "" : document.getElementById('pImg').value
+            };
+
+            if(!payload.name) return alert("Name Required");
+
+            const text = `🛠️ **HQ BRAIN SYNC**\n**Action:** ${mode}\n**Item:** ${payload.name}\n<pre>DATA_BRAIN:${JSON.stringify(payload)}</pre>`;
+
+            const res = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ chat_id: CHAT_ID, text: text, parse_mode: 'HTML' })
+            });
+
+            if(res.ok) { alert("Brain Updated!"); location.reload(); }
+            else { alert("Error connecting to Bot."); }
+        }
+    </script>
+</body>
+</html>

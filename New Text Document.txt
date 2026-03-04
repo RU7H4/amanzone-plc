@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmanZone Trading PLC | Construction Supplies</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .mega-menu { display: none; }
+        .group:hover .mega-menu { display: block; }
+        .sub-item:hover .add-btn { display: flex; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <nav class="sticky top-0 bg-white border-b-2 border-orange-500 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center h-20">
+            <div class="text-2xl font-black tracking-tighter text-slate-900">
+                AMAN<span class="text-orange-600">ZONE</span> <span class="text-sm font-light text-slate-500 block -mt-2">TRADING PLC</span>
+            </div>
+            
+            <div class="flex gap-8 h-full">
+                <div class="group relative h-full flex items-center cursor-default">
+                    <span class="font-bold uppercase text-xs tracking-widest hover:text-orange-600">1. የግንባታ ብረት</span>
+                    <div class="mega-menu absolute top-full left-0 w-64 bg-white shadow-2xl border border-slate-100 rounded-b-xl">
+                        <div class="sub-item relative p-4 hover:bg-slate-50 border-b border-slate-50" onclick="openOrder('የሀገር ውስጥ ብረት (Local Steel)')">
+                            <p class="font-bold text-sm">1.1. የሀገር ውስጥ</p>
+                            <div class="add-btn hidden absolute inset-0 bg-orange-600 items-center justify-center text-white text-xs font-bold uppercase cursor-pointer">Add to Order</div>
+                        </div>
+                        <div class="sub-item relative p-4 hover:bg-slate-50" onclick="openOrder('የቱርክ ብረት (Turkish Steel)')">
+                            <p class="font-bold text-sm">1.2. የቱርክ ብረት</p>
+                            <div class="add-btn hidden absolute inset-0 bg-orange-600 items-center justify-center text-white text-xs font-bold uppercase cursor-pointer">Add to Order</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative h-full flex items-center cursor-default">
+                    <span class="font-bold uppercase text-xs tracking-widest hover:text-orange-600">2. ቆርቆሮ</span>
+                    <div class="mega-menu absolute top-full left-0 w-64 bg-white shadow-2xl border border-slate-100 rounded-b-xl">
+                        <div class="sub-item relative p-4 hover:bg-slate-50 border-b border-slate-50" onclick="openOrder('መደበኛ ቆርቆሮ (Normal)')">
+                            <p class="font-bold text-sm">2.1. መደበኛ ቆርቆሮ</p>
+                            <div class="add-btn hidden absolute inset-0 bg-orange-600 items-center justify-center text-white text-xs font-bold uppercase cursor-pointer">Add to Order</div>
+                        </div>
+                        <div class="sub-item relative p-4 hover:bg-slate-50 border-b border-slate-50" onclick="openOrder('ኤጋ ቆርቆሮ (EGA)')">
+                            <p class="font-bold text-sm">2.2. ኤጋ ቆርቆሮ</p>
+                            <div class="add-btn hidden absolute inset-0 bg-orange-600 items-center justify-center text-white text-xs font-bold uppercase cursor-pointer">Add to Order</div>
+                        </div>
+                        <div class="sub-item relative p-4 hover:bg-slate-50" onclick="openOrder('ታይልስ ቆርቆሮ (Tiles)')">
+                            <p class="font-bold text-sm">2.3. ታይልስ ቆርቆሮ</p>
+                            <div class="add-btn hidden absolute inset-0 bg-orange-600 items-center justify-center text-white text-xs font-bold uppercase cursor-pointer">Add to Order</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative h-full flex items-center cursor-default">
+                    <span class="font-bold uppercase text-xs tracking-widest hover:text-orange-600">7. ትቦላሬ</span>
+                    <div class="mega-menu absolute top-full right-0 w-64 bg-white shadow-2xl border border-slate-100 rounded-b-xl">
+                        <div class="sub-item relative p-4 hover:bg-slate-50 border-b border-slate-50" onclick="openOrder('RHS/SHS Profiles')">
+                            <p class="font-bold text-sm text-slate-800">RHS / SHS / CHS</p>
+                            <div class="add-btn hidden absolute inset-0 bg-orange-600 items-center justify-center text-white text-xs font-bold uppercase cursor-pointer">Add to Order</div>
+                        </div>
+                        <div class="sub-item relative p-4 hover:bg-slate-50" onclick="openOrder('L-Angle / LTZ')">
+                            <p class="font-bold text-sm text-slate-800">L-Angle / LTZ / ላሜራ</p>
+                            <div class="add-btn hidden absolute inset-0 bg-orange-600 items-center justify-center text-white text-xs font-bold uppercase cursor-pointer">Add to Order</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative h-[60vh] bg-slate-900 flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-black/50 z-10"></div>
+        <div class="relative z-20 text-center text-white px-6">
+            <h1 class="text-6xl md:text-8xl font-black italic uppercase tracking-tighter">Aman<span class="text-orange-600">Zone</span></h1>
+            <p class="mt-4 text-xl font-light text-slate-300 max-w-xl mx-auto border-l-4 border-orange-600 pl-4 text-left">
+                Your trusted source for premium construction steel, roofing, and finishing materials in Ethiopia.
+            </p>
+        </div>
+    </header>
+
+    <div id="orderModal" class="fixed inset-0 bg-slate-900/90 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl overflow-hidden shadow-2xl">
+            <div class="bg-orange-600 p-6 text-white flex justify-between items-center">
+                <h3 id="modalProductName" class="text-xl font-bold">Product Name</h3>
+                <button onclick="closeModal()" class="text-2xl font-bold">&times;</button>
+            </div>
+            <div class="p-8 space-y-6">
+                <div>
+                    <label class="block text-xs font-black uppercase text-slate-400 mb-2 tracking-widest">Quantity (መጠን)</label>
+                    <input id="orderQty" type="number" value="1" class="w-full bg-slate-100 p-4 rounded-xl outline-none border-2 border-transparent focus:border-orange-500 transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-black uppercase text-slate-400 mb-2 tracking-widest">Delivery Site (የማድረሻ ቦታ)</label>
+                    <textarea id="orderAddress" placeholder="e.g. Addis Ababa, Bole..." class="w-full bg-slate-100 p-4 rounded-xl outline-none border-2 border-transparent focus:border-orange-500 transition h-24"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-black uppercase text-slate-400 mb-2 tracking-widest">Phone Number (ስልክ ቁጥር)</label>
+                    <input id="orderPhone" type="tel" placeholder="+251..." class="w-full bg-slate-100 p-4 rounded-xl outline-none border-2 border-transparent focus:border-orange-500 transition">
+                </div>
+                <button onclick="sendToTelegram()" class="w-full bg-slate-900 text-white py-4 rounded-xl font-black uppercase tracking-widest hover:bg-orange-600 transition shadow-lg">Confirm Order</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentProduct = "";
+
+        function openOrder(name) {
+            currentProduct = name;
+            document.getElementById('modalProductName').innerText = name;
+            document.getElementById('orderModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('orderModal').classList.add('hidden');
+        }
+
+        async function sendToTelegram() {
+            const qty = document.getElementById('orderQty').value;
+            const addr = document.getElementById('orderAddress').value;
+            const phone = document.getElementById('orderPhone').value;
+
+            // --- REPLACE THESE WITH YOUR ACTUAL BOT INFO ---
+            const BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE';
+            const CHAT_ID = 'YOUR_CHAT_ID_HERE';
+
+            const message = `🚀 NEW ORDER: ${currentProduct}\n📦 Qty: ${qty}\n📍 Location: ${addr}\n📞 Phone: ${phone}\n-------------------`;
+
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ chat_id: CHAT_ID, text: message })
+                });
+
+                if(response.ok) {
+                    alert("Order sent successfully to AmanZone!");
+                    closeModal();
+                } else {
+                    alert("Sync Error: Is the Bot Token correct?");
+                }
+            } catch (e) {
+                alert("Check your internet connection.");
+            }
+        }
+    </script>
+</body>
+</html>
