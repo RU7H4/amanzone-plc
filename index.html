@@ -10,6 +10,22 @@
         .card { border: 1px solid #ccc; padding: 15px; border-radius: 8px; text-align: center; }
         .card h3 { margin-top: 0; }
     </style>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          builderOrange: '#FF5A1F', // High visibility for calls to action
+          safetyYellow: '#FFD700',  // Construction theme accent
+          steelGray: '#4A5568',     // Professional, heavy text
+          concrete: '#F7FAFC'       // Clean background
+        }
+      }
+    }
+  }
+</script>
+
 </head>
 <body>
     <h1>Our Products</h1>
